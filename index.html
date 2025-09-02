@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سجل الحضور اليومي — V5 (GitHub)</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0a0f2a">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header tight">
+    <div class="brand">
+      <img class="logo" src="logo.jpeg" alt="الشعار">
+      <div class="titles">
+        <div class="brand-title">איובי לחשמל وشיפוצים</div>
+        <div class="brand-sub">سجل الحضور اليومي — V5</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="saveBtn" class="primary">حفظ</button>
+      <button id="exportCsvBtn">تصدير CSV</button>
+      <button id="openPdfBtn">تصدير PDF</button>
+      <button id="backupBtn">نسخ احتياطي</button>
+      <label class="btn-like">
+        استيراد <input id="importInput" type="file" accept=".json" hidden>
+      </label>
+      <button id="resetBtn" class="danger">مسح البيانات</button>
+      <button id="installBtn" style="display:none">تثبيت التطبيق</button>
+    </div>
+  </header>
+
+  <main class="tight">
+    <section class="panel" id="entryPanel">
+      <h2>الدخول إلى مساحة منفصلة</h2>
+      <div class="grid two">
+        <div class="mode-box">
+          <div class="row">
+            <label class="inline"><input type="radio" name="mode" value="worker" checked> عامل رئيسي</label>
+            <label class="inline"><input type="radio" name="mode" value="site"> مكان عمل</label>
+          </div>
+          <div class="grid two" style="margin-top:10px">
+            <label>الاسم
+              <input id="entryName" type="text" placeholder="اكتب اسم العامل الرئيسي أو مكان العمل">
+            </label>
+            <label>عدد العمال (افتراضي)
+              <input id="entryDefaultCount" type="number" min="0" step="1" placeholder="مثال: 1" value="1">
+            </label>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button id="enterBtn" class="primary">دخول</button>
+            <span id="entryError" class="error"></span>
+          </div>
+          <div class="hint">كل اسم له مساحة وبيانات وتقارير <strong>منفصلة</strong> بالكامل — لا يوجد تداخل.</div>
+        </div>
+        <div>
+          <div class="grid three">
+            <label>الشهر
+              <input type="number" id="month" min="1" max="12" placeholder="1–12">
+            </label>
+            <label>السنة
+              <input type="number" id="year" min="2000" max="2100" placeholder="YYYY">
+            </label>
+            <label>اليومية (₪)
+              <input type="number" id="defaultWage" min="0" step="0.01" placeholder="مثال: 200">
+            </label>
+          </div>
+          <p class="hint">إنشاء أيام الشهر تلقائيًا (بدون الجمعة والسبت). بعد الدخول اختر <strong>توليد الجدول</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="contextBar">
+      <div class="row" style="justify-content:space-between; width:100%">
+        <div>
+          <strong>المساحة الحالية:</strong>
+          <span id="contextText"></span>
+        </div>
+        <div class="row">
+          <button id="switchBtn">تبديل/تغيير الاسم</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>الجدول الشهري</h2>
+        <div class="row">
+          <button id="buildBtn" class="primary">توليد الجدول</button>
+          <button id="reportBtn">عرض التقرير</button>
+          <span class="muted">يُمنع تكرار نفس اليوم داخل نفس المساحة.</span>
+        </div>
+      </div>
+      <div id="tableContainer"></div>
+      <div id="grandTotal" class="grand-total"></div>
+      <div id="extraSummary" class="summary-line"></div>
+    </section>
+
+    <section class="panel hidden" id="reportsPanel">
+      <h2>التقرير</h2>
+      <div id="reportsContainer"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer tight">
+    <div>© <span id="yearNow"></span> איובי לחשמל وشיפוצים</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
